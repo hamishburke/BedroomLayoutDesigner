@@ -1,0 +1,22 @@
+{
+  "name": "bedroomlayout-infra",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "deploy": "cdk deploy --all"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1",
+    "hosting-infra": "github:hamishburke/hosting-infra#86479808c09c2cead56552977b7518fa8a79d6cc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "aws-cdk": "^2.1150.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
