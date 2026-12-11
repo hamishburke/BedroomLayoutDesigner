@@ -1,7 +1,7 @@
 # bedroomlayout.app infrastructure
 
 Two CDK stacks built from the shared `StaticSite` construct in
-[hamishburke/hosting-infra](https://github.com/hamishburke/hosting-infra) (pinned to `v0.1.0` in `package.json`):
+[hamishburke/hosting-infra](https://github.com/hamishburke/hosting-infra) (pinned to a commit in `package.json`):
 
 - **BedroomLayoutCert** (us-east-1): the TLS certificate. CloudFront only takes
   certificates from us-east-1, so it gets its own stack there.
