@@ -7,6 +7,12 @@ export default defineConfig({
   define: {
     __APP_BUILD_ID__: JSON.stringify(Date.now().toString()),
   },
+  build: {
+    rollupOptions: {
+      // page.html is the template for the static guide pages.
+      input: ['index.html', 'page.html'],
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./tests/vitest.setup.ts'],

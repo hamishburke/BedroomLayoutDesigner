@@ -12,8 +12,10 @@
 - **Theme mode selection**: Added light/dark theme mode support.
 - **Grid spacing controls**: Added grid spacing preview with stronger validation and input handling.
 - **Richer object editing**: Added object rotation controls and room dimension editing.
+- **Guides**: Added pages on bed sizes, measuring a bedroom, and feng shui bed placement.
 
 ### Improvements
+- **Readable without JavaScript**: Every page is now built as complete HTML with its own metadata, and unknown addresses return a 404.
 - **Measurement workflow updates**: Improved measure label positioning, added direct measuring support, and improved mobile measurement behavior.
 - **Canvas clarity upgrades**: Added opening labels and refined spacing/padding behavior in the UI.
 - **Share workflow clarity**: Share confirmation now appears inline beside the Share button, and shared-link entry/restore prompts were rewritten with clearer outcomes.
