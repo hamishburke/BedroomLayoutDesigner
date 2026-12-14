@@ -47,7 +47,7 @@ test('only this repo’s production environment can deploy', () => {
           Condition: {
             StringEquals: Match.objectLike({
               'token.actions.githubusercontent.com:sub':
-                'repo:hamishburke/BedroomLayoutDesigner:environment:production',
+                'repo:hamishburke@21288505/BedroomLayoutDesigner@1108137730:environment:production',
             }),
           },
         }),

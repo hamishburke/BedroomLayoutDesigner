@@ -44,7 +44,10 @@ export function defineStacks(app: App, account: string) {
     siteName: 'bedroomlayout',
     routing: 'spa',
     domain: { names: DOMAIN_NAMES, certificate: certificate.certificate },
-    github: { owner: 'hamishburke', repo: 'BedroomLayoutDesigner' },
+    // GitHub's OIDC subject carries the permanent owner and repository ids, and the
+    // deploy role trusts that exact string. Read it back with:
+    //   gh api repos/hamishburke/BedroomLayoutDesigner/actions/oidc/customization/sub
+    github: { owner: 'hamishburke@21288505', repo: 'BedroomLayoutDesigner@1108137730' },
     tags: { client: 'Hamish', project: 'bedroomlayout' },
     contentSecurityPolicy: CONTENT_SECURITY_POLICY,
     permissionsPolicy: 'camera=(), microphone=(), geolocation=(), payment=()',
