@@ -4,11 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "seo:assets": "node scripts/generate-seo-assets.mjs",
     "stories:prioritize": "node scripts/prioritize-stories.mjs",
-    "prebuild": "npm run seo:assets",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node scripts/prerender.mjs",
     "lint": "eslint .",
     "test": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('.test-dist', { recursive: true, force: true });\" && tsc -p tsconfig.test.json && node --experimental-specifier-resolution=node --test .test-dist/tests/**/*.test.js && vitest run",
     "test:ui": "vitest run",

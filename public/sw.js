@@ -3,7 +3,7 @@ const CACHE_VERSION = BUILD_ID;
 const APP_SHELL_CACHE = `bedroom-layout-designer-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `bedroom-layout-designer-runtime-${CACHE_VERSION}`;
 const CACHE_PREFIX = 'bedroom-layout-designer-';
-const APP_SHELL_URLS = ['/', '/index.html', '/bed.svg', '/site.webmanifest'];
+const APP_SHELL_URLS = ['/', '/app', '/bed.svg', '/site.webmanifest'];
 const MAX_RUNTIME_ENTRIES = 180;
 
 const offlineResponse = (status = 503) =>
@@ -85,7 +85,8 @@ const networkFirstNavigate = async (request) => {
   } catch {
     const cached = await cache.match(request);
     if (cached) return cached;
-    const appShell = await caches.match('/index.html');
+    const { pathname } = new URL(request.url);
+    const appShell = await caches.match(/^\/app(\/|$)/.test(pathname) ? '/app' : '/');
     if (appShell) return appShell;
     return offlineResponse(503);
   }

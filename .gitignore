@@ -1,6 +1,7 @@
 .github/copilot-instructions.md
 node_modules
 dist/
+.prerender/
 .test-dist/
 .skills/
 .github/skills/frontend-design/SKILL.md

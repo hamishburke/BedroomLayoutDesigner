@@ -71,6 +71,7 @@ export default function RouteExperience({ initialRoute, onSetSeoForRoute, onTrac
         window.history.pushState(window.history.state, '', '/app');
       }
       setRoute('planner');
+      window.scrollTo(0, 0);
     } catch {
       setPlannerLoadError('Unable to open the planner right now. Please try again.');
       setIsOpeningPlanner(false);
@@ -79,11 +80,6 @@ export default function RouteExperience({ initialRoute, onSetSeoForRoute, onTrac
 
   const handleStartPlanning = useCallback((placement: LandingCtaPlacement) => {
     onTrackAnalyticsEvent('landing_start_planning_click', { placement });
-    void moveToPlanner();
-  }, [moveToPlanner, onTrackAnalyticsEvent]);
-
-  const handleDismissOverlay = useCallback(() => {
-    onTrackAnalyticsEvent('landing_overlay_dismiss', { placement: 'overlay' });
     void moveToPlanner();
   }, [moveToPlanner, onTrackAnalyticsEvent]);
 
@@ -103,22 +99,7 @@ export default function RouteExperience({ initialRoute, onSetSeoForRoute, onTrac
 
   return (
     <div className="landing-overlay-app-shell">
-      <div className="landing-preview-shell" aria-hidden="true">
-        <div className="landing-preview-shell-gradient" />
-        <div className="landing-preview-shell-content">
-          <div className="landing-preview-shell-header" />
-          <div className="landing-preview-shell-main">
-            <div className="landing-preview-shell-canvas" />
-            <div className="landing-preview-shell-rail" />
-          </div>
-        </div>
-      </div>
-      <LandingPage
-        mode="overlay"
-        onStartPlanning={handleStartPlanning}
-        onDismiss={handleDismissOverlay}
-        isOpeningPlanner={isOpeningPlanner}
-      />
+      <LandingPage onStartPlanning={handleStartPlanning} isOpeningPlanner={isOpeningPlanner} />
       {plannerLoadError && (
         <p className="landing-overlay-error" role="alert">
           {plannerLoadError}
