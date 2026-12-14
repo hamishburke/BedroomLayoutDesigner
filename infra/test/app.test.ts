@@ -28,11 +28,11 @@ test('distribution answers on both names with the Netlify-era CSP', () => {
   });
 });
 
-test('SPA routing: unknown paths serve index.html', () => {
+test('unknown paths serve 404.html with a 404', () => {
   site.hasResourceProperties('AWS::CloudFront::Distribution', {
     DistributionConfig: Match.objectLike({
       CustomErrorResponses: Match.arrayWith([
-        Match.objectLike({ ErrorCode: 403, ResponsePagePath: '/index.html' }),
+        Match.objectLike({ ErrorCode: 403, ResponseCode: 404, ResponsePagePath: '/404.html' }),
       ]),
     }),
   });

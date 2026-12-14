@@ -42,7 +42,8 @@ export function defineStacks(app: App, account: string) {
 
   const site = new StaticSite(stack, 'Site', {
     siteName: 'bedroomlayout',
-    routing: 'spa',
+    // Every page is its own file: /app is app.html, /bed-sizes is bed-sizes.html.
+    routing: 'file',
     domain: { names: DOMAIN_NAMES, certificate: certificate.certificate },
     // GitHub's OIDC subject carries the permanent owner and repository ids, and the
     // deploy role trusts that exact string. Read it back with:

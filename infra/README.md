@@ -6,7 +6,7 @@ Two CDK stacks built from the shared `StaticSite` construct in
 - **BedroomLayoutCert** (us-east-1): the TLS certificate. CloudFront only takes
   certificates from us-east-1, so it gets its own stack there.
 - **BedroomLayoutSite** (ap-southeast-2): private S3 bucket, CloudFront
-  distribution, SPA routing and security headers at the edge, and a deploy role
+  distribution, clean URLs (`/app` serves `app.html`) and security headers at the edge, and a deploy role
   only this repo's `production` environment can assume.
 
 `.github/workflows/deploy.yml` builds the app and syncs `dist/` on every push to

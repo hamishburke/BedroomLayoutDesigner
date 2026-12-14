@@ -11,7 +11,7 @@
   "dependencies": {
     "aws-cdk-lib": "^2.278.0",
     "constructs": "^10.8.1",
-    "hosting-infra": "github:hamishburke/hosting-infra#86479808c09c2cead56552977b7518fa8a79d6cc"
+    "hosting-infra": "github:hamishburke/hosting-infra#07ace7b8fde434533ebd15d46377b5fd020dd062"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
