@@ -31,3 +31,21 @@ Then set these from the `BedroomLayoutSite` stack outputs:
 | Repository variable | `AWS_DISTRIBUTION_ID` | `DistributionId` output |
 
 The role ARN is a secret only to keep the account ID out of this public repo's logs.
+
+## Check before changing DNS
+
+Every page is its own file, so there is no SPA fallback. On the
+`DistributionDomainName` address:
+
+```bash
+D=https://dxxxxxxxx.cloudfront.net
+curl -sI $D/ | grep -iE "^HTTP|content-security-policy|x-cache"   # 200 with the CSP
+curl -sI $D/app | head -1                # 200 (app.html)
+curl -sI $D/bed-sizes | head -1          # 200 (bed-sizes.html)
+curl -sI $D/sitemap.xml | head -1        # 200
+curl -sI $D/made-up-page | head -1       # 404, body is 404.html
+```
+
+One difference from Netlify: `netlify.toml` sent anything under `/app/` to
+`app.html`. Here `/app` and `/app/` work, but a deeper path such as
+`/app/room-1` returns the 404 page. The app never links to such a path itself.
