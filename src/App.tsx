@@ -2508,7 +2508,7 @@ function App() {
             <span>
               Made by{' '}
               <a
-                href="https://hamishburke.dev/projects/bedroom-layout-designer"
+                href="https://hamishburke.com/"
                 target="_blank"
                 rel="noreferrer"
                 className="underline underline-offset-2"
@@ -2520,7 +2520,7 @@ function App() {
             <span>
               Open source on{' '}
               <a
-                href="https://github.com/Slaymish/BedroomLayoutDesigner"
+                href="https://github.com/hamishburke/BedroomLayoutDesigner"
                 target="_blank"
                 rel="noreferrer"
                 className="underline underline-offset-2"

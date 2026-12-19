@@ -34,9 +34,10 @@ npm run build
 npm run stories:prioritize
 ```
 
-## SEO deployment notes
+## Pages and search
 
-- `npm run build` now runs `npm run seo:assets` first.
-- The SEO step generates `public/robots.txt`, `public/sitemap.xml`, and `public/llms.txt`.
-- SEO assets default to `https://bedroomlayout.app/`.
-- You can override the sitemap origin with `SITE_URL`, `URL`, `DEPLOY_PRIME_URL`, or `VITE_SITE_URL`.
+- `npm run build` writes every page as complete HTML, so crawlers that do not run JavaScript can read it. The last step, `scripts/prerender.mjs`, renders `src/prerender.tsx` into `dist/`.
+- Edit copy in `src/content/`. Page HTML, JSON-LD, `sitemap.xml`, `llms.txt` and `llms-full.txt` are all generated from it.
+- To add a guide, add an entry to `src/content/guides.ts`. Change `updated` when you change a guide.
+- Guides exist only in the built site. Run `npm run build && npm run preview` to see them.
+- `public/og.png` is the share image (1200 x 630).

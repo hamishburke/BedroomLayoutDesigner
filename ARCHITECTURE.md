@@ -6,7 +6,8 @@ This document explains how the Bedroom Layout Designer is structured today, wher
 
 Bedroom Layout Designer is a client-side React + TypeScript single-page app with two route surfaces:
 
-- `/`: search-oriented landing page.
+- `/`: landing page, prerendered to HTML at build time and hydrated.
+- `/bed-sizes`, `/measure-a-bedroom`, `/feng-shui-bedroom-layout`: static guide pages with no React at runtime.
 - `/app`: interactive planner workspace.
 
 - Runtime: browser only (no backend API).
@@ -31,8 +32,10 @@ This is not strict Clean Architecture. Instead, it optimizes for low indirection
 
 ### Entrypoints
 
-- `src/main.tsx`: app bootstrap, route selection (`/` landing vs `/app` planner), route-level metadata updates, and service worker registration in production.
-- `src/RouteExperience.tsx`: route surface controller, landing overlay flow, planner lazy-loading/preload behavior, and route transition analytics.
+- `src/main.tsx`: app bootstrap, route selection (`/` landing vs `/app` planner), title and canonical updates on in-app navigation, and service worker registration in production.
+- `src/guide.ts`: entry for the static guide pages (styles and theme only).
+- `src/prerender.tsx`: build-time rendering of every page, its metadata and JSON-LD, plus robots, sitemap and llms files.
+- `src/RouteExperience.tsx`: route surface controller, landing flow, planner lazy-loading/preload behavior, and route transition analytics.
 - `src/App.tsx`: workspace orchestration, commands, undo/redo, autosave, import/export, toolbar, modal flow.
 
 ### Domain Types
@@ -41,7 +44,8 @@ This is not strict Clean Architecture. Instead, it optimizes for low indirection
 
 ### UI Components
 
-- `src/components/LandingPage.tsx`: landing overlay dialog and full landing content sections (launchpad, capabilities, FAQ, comparison).
+- `src/components/LandingPage.tsx`: landing page: intro panel, then details, questions and guide links on scroll.
+- `src/components/GuidePage.tsx`: layout for the static guides.
 - `src/components/RoomWorkspace.tsx`: room list shell and per-room card wiring.
 - `src/components/RoomCard.tsx`: room card chrome (rename/delete/reorder + injected room body).
 - `src/components/RoomCanvas.tsx`: high-frequency interactions (drag, resize, measurement drawing/editing), rendering floorplan.
@@ -51,7 +55,7 @@ This is not strict Clean Architecture. Instead, it optimizes for low indirection
 
 ### Utilities
 
-- `src/content/landingContent.ts`: source-of-truth landing copy for feature bullets, FAQ entries, and comparison rows.
+- `src/content/`: source of truth for page copy (`landingContent.ts`, `guides.ts`) and site details (`site.ts`).
 - `src/utils/workspaceState.ts`: domain defaults, sanitization, cloning/equality, migration, room helpers.
 - `src/utils/openings.ts`: opening normalization/snapping/wall inference.
 - `src/utils/units.ts`: unit conversion to/from base centimeters.
@@ -70,8 +74,8 @@ This is not strict Clean Architecture. Instead, it optimizes for low indirection
 - `src/index.css`, `src/App.css`: design tokens + component-level styling.
 - `src/components/LandingPage.css`: landing-specific layout and typography styles.
 - `public/sw.js`: cache strategy and offline behavior.
-- `scripts/generate-seo-assets.mjs`: build-time robots/sitemap/llms metadata generation from deployment URL env vars.
-- `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`, `public/site.webmanifest`: crawler and installability metadata.
+- `scripts/prerender.mjs`: last build step, writes the output of `src/prerender.tsx` into `dist/`.
+- `public/site.webmanifest`, `public/og.png`: installability metadata and the share image.
 - `netlify.toml`: static hosting config, SPA redirects, security headers.
 
 ## 4. Data Model and Invariants

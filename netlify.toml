@@ -2,10 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
-# SPA routing (Vite + React)
+# Every page is a file: /app is app.html, /bed-sizes is bed-sizes.html, and
+# anything else gets 404.html. Only paths under /app need a rewrite.
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
+  from = "/app/*"
+  to = "/app.html"
   status = 200
 
 [[headers]]

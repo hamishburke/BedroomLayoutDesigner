@@ -12,6 +12,13 @@
   animation: app-fade-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* The entrance animation gives the header its own stacking context, so the open
+   menu would otherwise sit under .command-toolbar (z-index 30). */
+.app-header:has(.app-export-menu[open]) {
+  position: relative;
+  z-index: 31;
+}
+
 .app-header h1 {
   letter-spacing: -0.04em;
   color: var(--app-header-title);

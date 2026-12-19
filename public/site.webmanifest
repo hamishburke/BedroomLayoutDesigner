@@ -1,18 +1,32 @@
 {
-  "name": "Bedroom Layout Designer",
+  "name": "Bedroom Layout Planner",
   "short_name": "Bedroom Layout",
   "description": "Design bedroom floor plans with room dimensions, furniture placement, and PDF export.",
-  "lang": "en-US",
+  "lang": "en",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#eff5f3",
   "theme_color": "#0e6a6f",
-  "categories": ["productivity", "utilities", "design"],
+  "categories": [
+    "productivity",
+    "utilities",
+    "design"
+  ],
   "icons": [
     {
       "src": "/bed.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
